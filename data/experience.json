@@ -1,0 +1,42 @@
+[
+  {
+    "organization": "VinUni AI20K Program",
+    "role": "LabCoach",
+    "period": "",
+    "summary": "Supports practical AI education in a hands-on AI training program.",
+    "home": true
+  },
+  {
+    "organization": "CareLens AI",
+    "role": "Research Team Lead",
+    "period": "2026 - Present",
+    "summary": "Leads research and product development in a five-member student team.",
+    "points": [
+      "Coordinates work across the wearable device, AI event analysis, backend and web application.",
+      "Presented the project through the final round of IStartup 2026, where the team won First Prize."
+    ],
+    "home": true
+  },
+  {
+    "organization": "Medical and Behavioral AI Research",
+    "role": "Student Researcher",
+    "period": "2026 - Present",
+    "summary": "Studies the reliability of AI models on public ultrasound, stroke MRI and eye-tracking data.",
+    "points": [
+      "Audits public datasets for duplicates, leakage and annotation problems before any training.",
+      "Fixes evaluation plans in advance and separates exploratory results from confirmatory ones."
+    ],
+    "home": true
+  },
+  {
+    "organization": "EURÉKA Student Research Award 2026",
+    "role": "Research Team Lead, two projects",
+    "period": "2026",
+    "summary": "Entered projects on adaptive control for micro electric vehicles and on traffic forecasting.",
+    "points": [
+      "Adaptive LQR for lightweight electric vehicles, in the Engineering Technology field.",
+      "ST-GNN-AD traffic forecasting, in the Information Technology field."
+    ],
+    "home": true
+  }
+]

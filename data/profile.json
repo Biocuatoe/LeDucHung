@@ -1,0 +1,23 @@
+{
+  "name": "Le Duc Hung",
+  "nameVi": "Lê Đức Hùng",
+  "email": "hungleduc2005@gmail.com",
+  "location": "Hanoi, Vietnam",
+  "typing": [
+    "Applied AI Research",
+    "Research & Development",
+    "Machine Learning",
+    "Embedded Systems & IoT",
+    "Intelligent Systems",
+    "Technology Product Development"
+  ],
+  "cv": { "url": "", "label": "Download CV" },
+  "social": [
+    { "label": "LinkedIn", "icon": "fab fa-linkedin", "class": "linkedin", "url": "https://www.linkedin.com/in/l%C3%AA-%C4%91%E1%BB%A9c-h%C3%B9ng-4b1967208/" },
+    { "label": "GitHub", "icon": "fab fa-github", "class": "github", "url": "https://github.com/Biocuatoe" },
+    { "label": "Email", "icon": "fas fa-envelope", "class": "mail", "url": "mailto:hungleduc2005@gmail.com" }
+  ],
+  "footer": {
+    "text": "Applied AI, research and development, and technology product development. Open to research collaboration, R&D roles and postgraduate opportunities."
+  }
+}

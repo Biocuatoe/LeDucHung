@@ -1,0 +1,28 @@
+[
+  {
+    "title": "First Prize, IStartup 2026",
+    "organization": "VNU International School, student startup ideas competition",
+    "date": "2026",
+    "scope": "Team award",
+    "description": "Awarded to the five-member DAYONE team for CareLens AI.",
+    "icon": "fas fa-trophy",
+    "project": "carelens-ai"
+  },
+  {
+    "title": "Consolation Prize, IStartup 2026",
+    "organization": "VNU International School, student startup ideas competition",
+    "date": "2026",
+    "scope": "Team award",
+    "description": "Awarded to the same team for the EcoPatch concept.",
+    "icon": "fas fa-award",
+    "project": "ecopatch"
+  },
+  {
+    "title": "Student of Five Merits",
+    "organization": "Vietnamese student recognition title",
+    "date": "",
+    "scope": "Individual recognition",
+    "description": "Recognizes students for ethics, study, fitness, volunteering and integration.",
+    "icon": "fas fa-star"
+  }
+]
