@@ -28,7 +28,7 @@ Color scheme, fonts, section layout, typing text, particle background, tilt effe
 
 ## Intended differences
 
-- Navigation has nine items. The mobile menu starts at 900 px instead of 768 px, so the items never crowd.
+- Navigation has nine items. The mobile menu starts at 960 px instead of 768 px, so the items never crowd.
 - New Research and Awards sections use the existing colors, cards and scroll effects.
 - New project details page.
 - On touch screens, project cards open as they reach the middle of the screen, because hover is not available.

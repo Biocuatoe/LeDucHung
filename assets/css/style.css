@@ -63,6 +63,7 @@ section {
   color: rgb(115, 3, 167);
 }
 header .logo {
+  white-space: nowrap;
   font-size: 1.9rem;
   font-weight: 800;
   text-decoration: none;
@@ -108,7 +109,7 @@ header .navbar ul li a:hover {
   color: rgb(24, 2, 63);
   display: none;
 }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   #menu {
     display: block;
   }
@@ -1230,7 +1231,7 @@ form .button-area {
 }
 
 /* nine navigation items */
-@media (min-width: 901px) and (max-width: 1280px) {
+@media (min-width: 961px) and (max-width: 1280px) {
   header {
     padding: 1.7rem 4%;
   }
