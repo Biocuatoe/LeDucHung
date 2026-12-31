@@ -4,7 +4,7 @@ Date: 31 December 2026. Branch: `portfolio-content-rebuild`. Browser: Chromium, 
 
 | Area | Coverage | Result |
 |---|---|---|
-| Layout | Home, projects, two project details, experience and 404 at 360, 390, 768, 1024, 1440 and 1920 px under `/LeDucHung-portfolio/`, and at 1440 px at the domain root (42 combinations) | No horizontal overflow, clipped cards, broken images, console errors or external requests |
+| Layout | Home, projects, two project details, experience and 404 at 360, 390, 768, 1024, 1440 and 1920 px under `/LeDucHung/`, and at 1440 px at the domain root (42 combinations) | No horizontal overflow, clipped cards, broken images, console errors or external requests |
 | Functions and accessibility | 50 checks: typing, particles, tilt, scroll reveal, hover effects, navigation, filters, all nine detail pages, unknown project id, mobile menu, touch cards, contact form, keyboard use, reduced motion, and axe (WCAG A and AA) on five pages | 50 passed |
 | Section links | Seven section links at 390 and 1440 px, with fonts delayed by 0, 0.7 and 1.5 seconds (42 cases) | 42 passed |
 | Project grid | Column count at 11 widths from 360 to 1920 px | No empty columns |

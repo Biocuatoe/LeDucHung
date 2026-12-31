@@ -9,9 +9,9 @@
     <script>
       // GitHub Pages serves this file for any missing URL, at any depth. The project root is worked
       // out first and the assets are written afterwards, so no request goes to the wrong folder.
-      var names = ['leduchung-portfolio', 'hung-portfolio-final']; // current and former repository name
+      // On github.io the first folder is the repository name, whatever it is called.
       var first = location.pathname.split('/')[1];
-      var root = names.indexOf(first.toLowerCase()) >= 0 ? '/' + first + '/' : '/';
+      var root = /\.github\.io$/.test(location.hostname) || first === 'LeDucHung' ? '/' + first + '/' : '/';
       document.documentElement.dataset.root = root;
       document.write('<base href="' + root + '">' +
         '<link id="favicon" rel="icon" type="image/png" href="assets/images/favicon.png">' +

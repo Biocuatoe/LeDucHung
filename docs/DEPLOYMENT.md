@@ -26,6 +26,6 @@ After publishing:
 - [ ] Link preview checked in LinkedIn Post Inspector
 - [ ] In the GitHub repository settings, replace the website address and description, which still come from the template
 
-If the repository is renamed, the site address changes and the old address stops working. Update the addresses in `index.html`, `projects/index.html`, `experience/index.html`, `README.md` and the name list in `404.html`.
+If the repository is renamed, the site address changes and the old address stops working. Update the addresses in `index.html`, `projects/index.html`, `experience/index.html` and `README.md`.
 
 Rollback: `git revert -m 1 <merge commit>` and push. The previous version is commit `db99301`.

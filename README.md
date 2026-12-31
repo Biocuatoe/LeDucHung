@@ -2,7 +2,7 @@
 
 Personal portfolio of Le Duc Hung (Lê Đức Hùng), covering applied AI, research and development, embedded systems and technology products.
 
-Live site: https://biocuatoe.github.io/LeDucHung-portfolio/
+Live site: https://biocuatoe.github.io/LeDucHung/
 
 Static HTML, CSS and JavaScript with no build step. Content is stored in JSON files under `data/`.
 
