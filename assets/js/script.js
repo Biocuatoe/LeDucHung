@@ -1,251 +1,132 @@
-$(document).ready(function () {
+/* Home page. Content comes from the JSON files in /data; see docs/MAINTENANCE.md. */
+(async function () {
+    const $id = id => document.getElementById(id);
+    const { esc, root } = Site;
 
-    $('#menu').click(function () {
-        $(this).toggleClass('fa-times');
-        $('.navbar').toggleClass('nav-toggle');
-    });
-
-    $(window).on('scroll load', function () {
-        $('#menu').removeClass('fa-times');
-        $('.navbar').removeClass('nav-toggle');
-
-        if (window.scrollY > 60) {
-            document.querySelector('#scroll-top').classList.add('active');
-        } else {
-            document.querySelector('#scroll-top').classList.remove('active');
+    /* ---------- profile: typing effect, social links, CV button ---------- */
+    async function showProfile() {
+        const profile = await Site.profile;
+        const target = document.querySelector('.typing-text');
+        if (window.Typed && !Site.reducedMotion) {
+            target.textContent = '';
+            new Typed('.typing-text', { strings: profile.typing, contentType: 'text', loop: true, typeSpeed: 50, backSpeed: 25, backDelay: 900 });
         }
-
-        // scroll spy
-        $('section').each(function () {
-            let height = $(this).height();
-            let offset = $(this).offset().top - 200;
-            let top = $(window).scrollTop();
-            let id = $(this).attr('id');
-
-            if (top > offset && top < offset + height) {
-                $('.navbar ul li a').removeClass('active');
-                $('.navbar').find(`[href="#${id}"]`).addClass('active');
-            }
-        });
-    });
-
-    // smooth scrolling
-    $('a[href*="#"]').on('click', function (e) {
-        e.preventDefault();
-        $('html, body').animate({
-            scrollTop: $($(this).attr('href')).offset().top,
-        }, 500, 'linear')
-    });
-
-    // <!-- emailjs to mail contact form data -->
-    $("#contact-form").submit(function (event) {
-        emailjs.init("user_TTDmetQLYgWCLzHTDgqxm");
-
-        emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
-            .then(function (response) {
-                console.log('SUCCESS!', response.status, response.text);
-                document.getElementById("contact-form").reset();
-                alert("Form Submitted Successfully");
-            }, function (error) {
-                console.log('FAILED...', error);
-                alert("Form Submission Failed! Try Again");
+        document.querySelector('.social-icons').innerHTML = profile.social.map(s =>
+            `<li><a class="${esc(s.class)}" aria-label="${esc(s.label)}" href="${esc(s.url)}"${Site.external(s.url)}><i class="${esc(s.icon)}"></i></a></li>`).join('');
+        if (profile.cv && profile.cv.url) {
+            document.querySelectorAll('.cv-link').forEach(link => {
+                link.href = profile.cv.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.hidden = false;
             });
-        event.preventDefault();
-    });
-    // <!-- emailjs to mail contact form data -->
-
-});
-
-document.addEventListener('visibilitychange',
-    function () {
-        if (document.visibilityState === "visible") {
-            document.title = "Portfolio | Jigar Sable";
-            $("#favicon").attr("href", "assets/images/favicon.png");
         }
-        else {
-            document.title = "Come Back To Portfolio";
-            $("#favicon").attr("href", "assets/images/favhand.png");
-        }
-    });
+        const form = $id('contact-form');
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const data = new FormData(form);
+            const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
+            window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(data.get('subject'))}&body=${encodeURIComponent(body)}`;
+            $id('form-status').textContent = `Your email app should open with the message ready to send. If it does not, write to ${profile.email}.`;
+        });
+    }
 
+    async function showSkills() {
+        const groups = await Site.load('skills');
+        $id('skillsContainer').innerHTML = groups.map(group => {
+            const skills = group.skills.filter(skill => skill.publish !== false);
+            return !skills.length ? '' : `
+            <h3 class="group">${esc(group.category)}</h3>
+            <div class="row">${skills.map(skill => `
+              <div class="bar"><div class="info">
+                ${skill.image ? `<img src="${root}assets/images/skills/${esc(skill.image)}" alt="" width="48" height="48" loading="lazy" />` : `<i class="${esc(skill.icon)}" aria-hidden="true"></i>`}
+                <span>${esc(skill.name)}</span>
+              </div></div>`).join('')}
+            </div>`;
+        }).join('');
+    }
 
-// <!-- typed js effect starts -->
-var typed = new Typed(".typing-text", {
-    strings: ["frontend development", "backend development", "web designing", "android development", "web development"],
-    loop: true,
-    typeSpeed: 50,
-    backSpeed: 25,
-    backDelay: 500,
-});
-// <!-- typed js effect ends -->
+    async function showProjects() {
+        const projects = (await Site.load('projects')).filter(project => project.publish !== false);
+        const container = document.querySelector('#projects .box-container');
+        container.innerHTML = projects.filter(project => project.featured).map(Site.projectCard).join('');
+        Site.openCardsOnTouch(container.querySelectorAll('.box'));
 
-async function fetchData(type = "skills") {
-    let response
-    type === "skills" ?
-        response = await fetch("skills.json")
-        :
-        response = await fetch("./projects/projects.json")
-    const data = await response.json();
-    return data;
-}
+        const row = (icon, label, text) => text ? `<dt><i class="fas ${icon}"></i> ${label}</dt><dd>${esc(text)}</dd>` : '';
+        document.querySelector('#research .box-container').innerHTML = projects.filter(project => project.research).map(project => `
+        <article class="box">
+          <span class="status">${esc(project.status)}</span>
+          <h3>${esc(project.title)}</h3>
+          <dl>
+            ${row('fa-question-circle', 'Problem', project.research.problem)}
+            ${row('fa-cogs', 'Method', project.research.method)}
+            ${row('fa-lightbulb', 'Contribution', project.research.contribution)}
+            ${row('fa-database', 'Data', project.research.data)}
+          </dl>
+          <a class="more" href="${root}projects/detail.html?id=${encodeURIComponent(project.id)}" aria-label="Read more: ${esc(project.title)}">Read more <i class="fas fa-arrow-right"></i></a>
+        </article>`).join('');
+    }
 
-function showSkills(skills) {
-    let skillsContainer = document.getElementById("skillsContainer");
-    let skillHTML = "";
-    skills.forEach(skill => {
-        skillHTML += `
-        <div class="bar">
-              <div class="info">
-                <img src=${skill.icon} alt="skill" />
-                <span>${skill.name}</span>
-              </div>
-            </div>`
-    });
-    skillsContainer.innerHTML = skillHTML;
-}
+    async function showExperience() {
+        const items = await Site.load('experience');
+        document.querySelector('#experience .timeline').innerHTML = Site.timeline(items.filter(item => item.home), false);
+    }
 
-function showProjects(projects) {
-    let projectsContainer = document.querySelector("#work .box-container");
-    let projectHTML = "";
-    projects.slice(0, 10).filter(project => project.category != "android").forEach(project => {
-        projectHTML += `
-        <div class="box tilt">
-      <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="project" />
-      <div class="content">
-        <div class="tag">
-        <h3>${project.name}</h3>
-        </div>
-        <div class="desc">
-          <p>${project.desc}</p>
-          <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank"><i class="fas fa-eye"></i> View</a>
-            <a href="${project.links.code}" class="btn" target="_blank">Code <i class="fas fa-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>`
-    });
-    projectsContainer.innerHTML = projectHTML;
+    async function showAchievements() {
+        const items = await Site.load('achievements');
+        document.querySelector('#awards .box-container').innerHTML = items.filter(item => item.publish !== false).map(item => `
+        <article class="box">
+          <i class="${esc(item.icon)}" aria-hidden="true"></i>
+          <h3>${esc(item.title)}</h3>
+          <p class="org">${esc(item.organization)}</p>
+          <p>${esc(item.description)}</p>
+          <p class="meta">${[item.date, item.scope].filter(Boolean).map(esc).join(' | ')}</p>
+          ${item.project ? `<a class="more" href="${root}projects/detail.html?id=${encodeURIComponent(item.project)}" aria-label="View project for ${esc(item.title)}">View project <i class="fas fa-arrow-right"></i></a>` : ''}
+          ${item.evidence ? `<a class="more" href="${esc(item.evidence)}"${Site.external(item.evidence)}>View certificate <i class="fas fa-arrow-right"></i></a>` : ''}
+        </article>`).join('');
+    }
 
-    // <!-- tilt js effect starts -->
-    VanillaTilt.init(document.querySelectorAll(".tilt"), {
-        max: 15,
-    });
-    // <!-- tilt js effect ends -->
+    const jobs = [[showProfile], [showSkills, '#skillsContainer'], [showProjects, '#projects .box-container'],
+        [showExperience, '#experience .timeline'], [showAchievements, '#awards .box-container']];
+    await Promise.all(jobs.map(([job, selector]) => job().catch(error =>
+        Site.showLoadError(selector && document.querySelector(selector), error))));
+
+    /* A link such as index.html#research must land correctly after the content above it has been added.
+       Fonts and images can still change the page height, so the position is corrected for a few seconds,
+       or until the visitor does something. */
+    const target = location.hash.length > 1 && $id(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+        const align = () => target.scrollIntoView({ behavior: 'instant' });
+        const observer = new ResizeObserver(align);
+        const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+        const stop = () => { observer.disconnect(); inputs.forEach(type => removeEventListener(type, stop, true)); };
+        align();
+        observer.observe(document.body);
+        inputs.forEach(type => addEventListener(type, stop, { capture: true, passive: true }));
+        setTimeout(stop, 5000);
+    }
+    Site.onScroll();
+    Site.tilt('.tilt');
 
     /* ===== SCROLL REVEAL ANIMATION ===== */
-    const srtop = ScrollReveal({
-        origin: 'top',
-        distance: '80px',
-        duration: 1000,
-        reset: true
-    });
+    Site.reveal('.home .content .intro', { delay: 200 });
+    Site.reveal('.home .content .actions .btn', { delay: 200, interval: 100 });
+    Site.reveal('.home .image', { delay: 400 });
+    Site.reveal('.home .social-icons li', { interval: 200 });
 
-    /* SCROLL PROJECTS */
-    srtop.reveal('.work .box', { interval: 200 });
+    Site.reveal('.about .content h3', { delay: 200 });
+    Site.reveal('.about .content .tag', { delay: 200 });
+    Site.reveal('.about .content p', { delay: 200 });
+    Site.reveal('.about .content .resumebtn', { delay: 200 });
 
-}
-
-fetchData().then(data => {
-    showSkills(data);
-});
-
-fetchData("projects").then(data => {
-    showProjects(data);
-});
-
-// <!-- tilt js effect starts -->
-VanillaTilt.init(document.querySelectorAll(".tilt"), {
-    max: 15,
-});
-// <!-- tilt js effect ends -->
-
-
-// pre loader start
-// function loader() {
-//     document.querySelector('.loader-container').classList.add('fade-out');
-// }
-// function fadeOut() {
-//     setInterval(loader, 500);
-// }
-// window.onload = fadeOut;
-// pre loader end
-
-// disable developer mode
-document.onkeydown = function (e) {
-    if (e.keyCode == 123) {
-        return false;
-    }
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
-        return false;
-    }
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
-        return false;
-    }
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
-        return false;
-    }
-    if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
-        return false;
-    }
-}
-
-// Start of Tawk.to Live Chat
-var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-(function () {
-    var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-    s1.async = true;
-    s1.src = 'https://embed.tawk.to/60df10bf7f4b000ac03ab6a8/1f9jlirg6';
-    s1.charset = 'UTF-8';
-    s1.setAttribute('crossorigin', '*');
-    s0.parentNode.insertBefore(s1, s0);
+    Site.reveal('.skills .container', { interval: 200 });
+    Site.reveal('.skills .container .bar', { delay: 200 });
+    Site.reveal('.education .box', { interval: 200 });
+    Site.reveal('.work .box', { interval: 200 });
+    Site.reveal('.research .box', { interval: 200 });
+    Site.reveal('.experience .timeline', { delay: 200 });
+    Site.reveal('.experience .timeline .container', { interval: 300 });
+    Site.reveal('.awards .box', { interval: 200 });
+    Site.reveal('.contact .container', { delay: 200 });
+    Site.reveal('.contact .container .form-group', { delay: 200 });
 })();
-// End of Tawk.to Live Chat
-
-
-/* ===== SCROLL REVEAL ANIMATION ===== */
-const srtop = ScrollReveal({
-    origin: 'top',
-    distance: '80px',
-    duration: 1000,
-    reset: true
-});
-
-/* SCROLL HOME */
-srtop.reveal('.home .content h3', { delay: 200 });
-srtop.reveal('.home .content p', { delay: 200 });
-srtop.reveal('.home .content .btn', { delay: 200 });
-
-srtop.reveal('.home .image', { delay: 400 });
-srtop.reveal('.home .linkedin', { interval: 600 });
-srtop.reveal('.home .github', { interval: 800 });
-srtop.reveal('.home .twitter', { interval: 1000 });
-srtop.reveal('.home .telegram', { interval: 600 });
-srtop.reveal('.home .instagram', { interval: 600 });
-srtop.reveal('.home .dev', { interval: 600 });
-
-/* SCROLL ABOUT */
-srtop.reveal('.about .content h3', { delay: 200 });
-srtop.reveal('.about .content .tag', { delay: 200 });
-srtop.reveal('.about .content p', { delay: 200 });
-srtop.reveal('.about .content .box-container', { delay: 200 });
-srtop.reveal('.about .content .resumebtn', { delay: 200 });
-
-
-/* SCROLL SKILLS */
-srtop.reveal('.skills .container', { interval: 200 });
-srtop.reveal('.skills .container .bar', { delay: 400 });
-
-/* SCROLL EDUCATION */
-srtop.reveal('.education .box', { interval: 200 });
-
-/* SCROLL PROJECTS */
-srtop.reveal('.work .box', { interval: 200 });
-
-/* SCROLL EXPERIENCE */
-srtop.reveal('.experience .timeline', { delay: 400 });
-srtop.reveal('.experience .timeline .container', { interval: 400 });
-
-/* SCROLL CONTACT */
-srtop.reveal('.contact .container', { delay: 400 });
-srtop.reveal('.contact .container .form-group', { delay: 400 });

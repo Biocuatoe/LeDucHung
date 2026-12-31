@@ -1,0 +1,296 @@
+[
+  {
+    "id": "carelens-ai",
+    "name": "CareLens AI",
+    "title": "CareLens AI: Wearable Sensing and AI for Elderly-Care Support",
+    "domain": "Applied AI / IoT / Intelligent Healthcare",
+    "filters": ["ai", "embedded", "product", "software"],
+    "status": "Prototype",
+    "role": "Research Team Lead",
+    "team": "DAYONE, five members",
+    "period": "2026 - Present",
+    "featured": true,
+    "image": "carelens-ai.jpg",
+    "imageAlt": "CareLens AI public website showing an exploded 3D view of the wearable device",
+    "imageCaption": "Public CareLens AI website. The device view is a 3D illustration.",
+    "icon": "fas fa-heartbeat",
+    "summary": "A wearable device, AI event analysis and a caregiver web app, built to support elderly care.",
+    "overview": "CareLens AI explores how embedded sensing, vision-language models and software can help caregivers notice events that need attention. A small chest-worn device captures images and motion data, AI models turn them into short event descriptions, and a web application presents them to caregivers. The design aims to store as little image data as possible.",
+    "sections": [
+      { "heading": "Implemented in the prototype", "items": [
+        "Chest-worn device based on ESP32-S3 with a camera, motion sensor and speaker",
+        "Device firmware for image capture, motion sampling and voice messages",
+        "Image analysis with a vision-language model that produces text event records",
+        "Backend API for devices, events and caregivers, with a React and TypeScript web application",
+        "End-to-end trials with the physical device and the online backend in limited test sessions"
+      ] },
+      { "heading": "Under research", "items": [
+        "Fall detection from vision and motion data; the models are not yet calibrated on the device",
+        "Wi-Fi CSI and IMU sensing as a complement to the camera",
+        "An integrated circuit board to replace the separate prototype modules"
+      ] },
+      { "heading": "Next steps", "items": [
+        "Reliability tests in everyday conditions",
+        "Studies of wearing comfort and acceptance with users"
+      ] }
+    ],
+    "outcome": "First Prize, IStartup 2026, VNU International School.",
+    "technologies": ["ESP32-S3", "C / C++", "Python", "Computer Vision", "VLM / LLM", "React", "TypeScript", "Backend API", "Cloud"],
+    "note": "CareLens AI is a research prototype. It is not a medical device, has not been clinically validated and does not provide diagnoses. The public demo uses simulated data.",
+    "links": [ { "type": "demo", "label": "Live Demo", "url": "https://carelens-ai-eta.vercel.app/" } ]
+  },
+  {
+    "id": "adaptive-lqr",
+    "name": "Adaptive LQR for Light EVs",
+    "title": "Adaptive LQR for Lightweight Electric Vehicles",
+    "domain": "Electric Vehicles / Intelligent Control",
+    "filters": ["research", "mobility"],
+    "status": "Simulation Study",
+    "role": "Research Team Lead",
+    "period": "2026",
+    "featured": true,
+    "icon": "fas fa-charging-station",
+    "summary": "A controller that schedules its gains by battery health, compared in simulation with fixed-gain LQR.",
+    "overview": "As a battery ages, its resistance rises and its capacity falls, yet a conventional controller keeps the gains designed for a new battery. This project studies a Linear Quadratic Regulator whose gains follow the battery's State of Health (SoH), and asks whether that adaptation improves energy use and battery ageing in a micro electric vehicle.",
+    "sections": [
+      { "heading": "Work so far", "items": [
+        "Longitudinal vehicle model with a battery whose parameters depend on SoH",
+        "Fixed-gain and SoH-scheduled LQR controllers under the same drive profiles and constraints",
+        "Separate measures for speed tracking, energy per kilometre and capacity fade",
+        "A comparison protocol with hypotheses and decision rules fixed before the runs"
+      ] },
+      { "heading": "Design extensions", "items": [
+        "Multi-objective search over controller weights with NSGA-II",
+        "Better-sourced battery-ageing parameters and hardware-in-the-loop tests"
+      ] }
+    ],
+    "outcome": "Entered in the EURÉKA Student Research Award 2026.",
+    "technologies": ["Python", "LQR", "Battery SoH Modeling", "NSGA-II", "Simulation"],
+    "note": "Simulation only, with no tests on a real vehicle. Quantitative results are being re-evaluated and are not reported here.",
+    "links": [],
+    "research": {
+      "problem": "Should a vehicle controller change its gains as the battery ages?",
+      "method": "Controlled simulation of fixed-gain and SoH-scheduled LQR with identical vehicle, drive profiles and constraints.",
+      "contribution": "A comparison that reports tracking, energy and battery ageing separately, under rules fixed in advance.",
+      "data": "Vehicle and battery simulation; no road-test data."
+    }
+  },
+  {
+    "id": "st-gnn-ad",
+    "name": "ST-GNN-AD",
+    "title": "ST-GNN-AD: Spatiotemporal Graph Learning for Traffic Forecasting",
+    "domain": "Artificial Intelligence / Smart Mobility",
+    "filters": ["research", "ai", "mobility"],
+    "status": "Ongoing Research",
+    "role": "Research Team Lead",
+    "period": "2026 - Present",
+    "featured": true,
+    "icon": "fas fa-traffic-light",
+    "summary": "Graph neural networks that forecast traffic speed across a road-sensor network.",
+    "overview": "Congestion spreads along a road network, so a forecast needs both the history of each sensor and the relations between sensors. ST-GNN-AD studies when it helps to let those relations change with traffic conditions instead of keeping them fixed.",
+    "sections": [
+      { "heading": "Work so far", "items": [
+        "An auditable training and evaluation pipeline on the public METR-LA dataset",
+        "Forecasts at 15, 30 and 60 minutes from one hour of history",
+        "A controlled comparison of graph designs with increasing adaptivity",
+        "A technical pilot of the dynamic-edge model on a GPU"
+      ] },
+      { "heading": "Planned", "items": [
+        "Full multi-seed training of the dynamic-edge model and tests on further public datasets",
+        "Cross-city knowledge distillation toward cities with little sensor data",
+        "A SUMO-based simulation of Hanoi traffic"
+      ] }
+    ],
+    "outcome": "In the controlled comparison on METR-LA, the more adaptive graph did not give better 60-minute forecasts. Entered in the EURÉKA Student Research Award 2026.",
+    "technologies": ["Python", "PyTorch", "Graph Neural Networks", "GATv2", "METR-LA"],
+    "note": "Ongoing work, not a published paper. Accuracy figures will be added once they are fully reproducible.",
+    "links": [],
+    "research": {
+      "problem": "When does learning changing relations between road sensors improve traffic forecasts?",
+      "method": "Graph attention over a sensor network, with graph designs compared step by step under one protocol.",
+      "contribution": "Evidence that more adaptive graphs are not automatically more accurate.",
+      "data": "METR-LA: 207 freeway sensors sampled every five minutes."
+    }
+  },
+  {
+    "id": "ecopatch",
+    "name": "EcoPatch",
+    "title": "EcoPatch: Concept for a Biodegradable Smart Health Patch",
+    "domain": "Biomedical Innovation / Sustainable Design",
+    "filters": ["product", "embedded"],
+    "status": "Concept Development",
+    "role": "Research Team Lead",
+    "team": "DAYONE, five members",
+    "period": "2026",
+    "featured": true,
+    "icon": "fas fa-leaf",
+    "summary": "A concept for a wearable health patch that pairs a biodegradable layer with reusable electronics.",
+    "overview": "Most wearable sensors are made of plastics that are discarded after use. EcoPatch is a product concept that separates a disposable skin layer, intended to be made from plant-based and biodegradable materials, from a small electronic module that can be used again.",
+    "sections": [
+      { "heading": "Research directions", "items": [
+        "Candidate biodegradable substrates and skin-contact materials",
+        "Integration of biosensors for physiological signals",
+        "Wireless transfer of readings to a digital health platform",
+        "Balance between signal quality, comfort and environmental impact"
+      ] }
+    ],
+    "outcome": "Consolation Prize, IStartup 2026, VNU International School.",
+    "technologies": ["Product Concept", "Biosensing", "Biodegradable Materials", "Wearable Design"],
+    "note": "EcoPatch is at concept stage. Biodegradability, skin compatibility and sensing performance have not been tested, and there is no clinical validation.",
+    "links": []
+  },
+  {
+    "id": "fibroid-detection",
+    "name": "Uterine Fibroid Detection",
+    "title": "AI-based Uterine Fibroid Detection in Ultrasound Images",
+    "domain": "Medical AI / Computer Vision",
+    "filters": ["research", "ai"],
+    "status": "Ongoing Research",
+    "role": "Student Researcher",
+    "period": "2026 - Present",
+    "featured": false,
+    "icon": "fas fa-search-plus",
+    "summary": "Benchmarking object detectors for fibroids on public ultrasound data, with a focus on robustness.",
+    "overview": "Published detectors can look very accurate on the dataset they were built with and still fail on other images. This project examines how far results on public ultrasound data can be trusted, starting from the data rather than from a new model.",
+    "sections": [
+      { "heading": "Research focus", "items": [
+        "Audit of public datasets: annotations, duplicates and related images",
+        "Prevention of data leakage between training and test images",
+        "Comparison of several detectors under one protocol",
+        "Robustness analysis and reproducible evaluation",
+        "A research prototype for inspecting predictions"
+      ] }
+    ],
+    "outcome": "",
+    "technologies": ["Python", "PyTorch", "Object Detection", "Dataset Auditing", "Robustness Testing"],
+    "note": "Research use only and not clinically validated. Results will be shared after review.",
+    "links": [],
+    "research": {
+      "problem": "How reliable are fibroid detectors outside the dataset they were trained on?",
+      "method": "Dataset audit, leakage-aware splits, detector benchmarking and robustness tests.",
+      "contribution": "One evaluation protocol for comparing detectors on public ultrasound data.",
+      "data": "Public ultrasound images and videos."
+    }
+  },
+  {
+    "id": "autism-ai",
+    "name": "Autism AI Research",
+    "title": "Multimodal AI for Autism Research",
+    "domain": "Multimodal AI / Behavioral Research",
+    "filters": ["research", "ai"],
+    "status": "Ongoing Research",
+    "role": "Student Researcher",
+    "period": "2026 - Present",
+    "featured": false,
+    "icon": "fas fa-eye",
+    "summary": "Studying what eye-gaze data can and cannot tell us, with multimodal acquisition prototypes.",
+    "overview": "Eye-tracking studies often report promising results for autism research, but recording conditions and participant differences can produce similar signals. This project tests how reliable gaze-based measures are and builds tools to record several signals together.",
+    "sections": [
+      { "heading": "Research focus", "items": [
+        "Eye-gaze and scanpath analysis on public datasets",
+        "Webcam-based gaze estimation",
+        "Prototype software for synchronized multimodal acquisition, tested so far with simulated devices",
+        "Reliability checks and analysis of confounding variables"
+      ] }
+    ],
+    "outcome": "",
+    "technologies": ["Python", "Computer Vision", "Gaze Estimation", "Data Acquisition"],
+    "note": "A research framework, not a diagnostic or screening tool.",
+    "links": [],
+    "research": {
+      "problem": "Which gaze-based measures stay reliable once confounding factors are controlled?",
+      "method": "Re-analysis of public eye-tracking data and a multimodal acquisition prototype.",
+      "contribution": "Reliability and confounder checks placed ahead of model accuracy.",
+      "data": "Public eye-tracking datasets."
+    }
+  },
+  {
+    "id": "stroke-ai-safety",
+    "name": "Stroke AI Safety",
+    "title": "Safety and Robustness of AI for Stroke Imaging",
+    "domain": "Medical AI / Model Safety",
+    "filters": ["research", "ai"],
+    "status": "Ongoing Research",
+    "role": "Student Researcher",
+    "period": "2026 - Present",
+    "featured": false,
+    "icon": "fas fa-shield-alt",
+    "summary": "Examining how AI models for stroke imaging fail, using public MRI datasets.",
+    "overview": "A model with a good average score can still miss findings that matter. This project looks at failure cases of models for stroke-related MRI and at how evaluation could make them visible.",
+    "sections": [
+      { "heading": "Research focus", "items": [
+        "Quality checks of public stroke MRI datasets",
+        "Failure analysis beyond average scores",
+        "Generalization and plans for external validation",
+        "Experimental software for running and inspecting models"
+      ] }
+    ],
+    "outcome": "",
+    "technologies": ["Python", "PyTorch", "Medical Image Analysis", "Model Evaluation"],
+    "note": "Exploratory research on public data. Not for clinical use.",
+    "links": [],
+    "research": {
+      "problem": "What do models for stroke imaging miss, and does the evaluation show it?",
+      "method": "Dataset qualification, pilot segmentation models and failure analysis per patient.",
+      "contribution": "A safety-oriented view of errors that average scores can hide.",
+      "data": "Public stroke MRI datasets."
+    }
+  },
+  {
+    "id": "nhu-y-journey",
+    "name": "Hành trình Như Ý",
+    "title": "Hành trình Như Ý: Interactive Story Game",
+    "domain": "Interactive Web / Gamification",
+    "filters": ["software", "product"],
+    "status": "Public Demo",
+    "role": "",
+    "period": "2026",
+    "featured": true,
+    "image": "nhu-y-journey.jpg",
+    "imageAlt": "Opening screen of the Hành trình Như Ý browser game",
+    "icon": "fas fa-book-open",
+    "summary": "A five-minute browser story game in which the player's choices draw a personal map.",
+    "overview": "The player opens a paper pop-up book and moves through a Saturday afternoon full of surprises. Each choice adds to a map that the player can save at the end. The game runs in the browser on phones and computers, without installation or sign-in.",
+    "sections": [
+      { "heading": "Features", "items": [
+        "Mouse, touch and keyboard control",
+        "Sound design with a silent mode",
+        "No server, cookies or tracking",
+        "Automated checks before each release to GitHub Pages"
+      ] }
+    ],
+    "outcome": "",
+    "technologies": ["JavaScript", "HTML5", "CSS3", "GitHub Actions"],
+    "note": "Student project made for learning. It is not affiliated with, sponsored or endorsed by Generali, whose brand names appear in the game.",
+    "links": [
+      { "type": "demo", "label": "Play Demo", "url": "https://biocuatoe.github.io/Generali-VietNam/" },
+      { "type": "code", "label": "Code", "url": "https://github.com/Biocuatoe/Generali-VietNam" }
+    ]
+  },
+  {
+    "id": "esp32-remote-wake",
+    "name": "ESP32 Remote Wake",
+    "title": "ESP32-S3 Remote Wake Controller",
+    "domain": "Embedded Systems / Automation",
+    "filters": ["embedded", "software"],
+    "status": "Prototype",
+    "role": "Personal project",
+    "period": "2026",
+    "featured": true,
+    "icon": "fas fa-power-off",
+    "summary": "ESP32-S3 firmware that wakes a home computer from anywhere through a chat dashboard.",
+    "overview": "Waking a computer over the internet usually means exposing a port on the home router. This firmware runs on a small ESP32-S3 board inside the home network and makes only outgoing encrypted connections, so nothing has to be opened to the internet.",
+    "sections": [
+      { "heading": "Technical work", "items": [
+        "Wake-on-LAN relay and packet validation",
+        "Remote control through a Telegram bot dashboard",
+        "Connection recovery and device health monitoring",
+        "Unit tests that run on a computer without the board"
+      ] }
+    ],
+    "outcome": "",
+    "technologies": ["ESP32-S3", "C++", "PlatformIO", "Wi-Fi", "HTTPS"],
+    "note": "",
+    "links": []
+  }
+]

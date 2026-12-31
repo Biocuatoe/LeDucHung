@@ -1,16 +1,5 @@
-/* -----------------------------------------------
-/* How to use? : Check the GitHub README
-/* ----------------------------------------------- */
-
-/* To load a config file (particles.json) you need to host this demo (MAMP/WAMP/local)... */
-/*
-particlesJS.load('particles-js', 'particles.json', function() {
-  console.log('particles.js loaded - callback');
-});
-*/
-
-/* Otherwise just put the config content (json): */
-
+/* Particle background. Settings are unchanged from the original template. */
+if (document.getElementById('particles-js') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 particlesJS('particles-js',
   
   {
@@ -131,3 +120,4 @@ particlesJS('particles-js',
   }
 
 );
+}

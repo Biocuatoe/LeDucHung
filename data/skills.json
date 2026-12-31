@@ -1,0 +1,67 @@
+[
+  {
+    "category": "Artificial Intelligence & Machine Learning",
+    "skills": [
+      { "name": "Python", "image": "python.svg" },
+      { "name": "Machine Learning", "icon": "fas fa-chart-line" },
+      { "name": "Deep Learning", "icon": "fas fa-brain" },
+      { "name": "PyTorch", "image": "pytorch.svg" },
+      { "name": "Computer Vision", "icon": "fas fa-eye" },
+      { "name": "Object Detection", "icon": "fas fa-expand" },
+      { "name": "Graph Neural Networks", "icon": "fas fa-project-diagram" },
+      { "name": "LLM / VLM", "icon": "fas fa-comments" },
+      { "name": "Retrieval-Augmented Generation", "icon": "fas fa-search" },
+      { "name": "AI Agents", "icon": "fas fa-robot" },
+      { "name": "Model Evaluation", "icon": "fas fa-clipboard-check" }
+    ]
+  },
+  {
+    "category": "Embedded Systems & IoT",
+    "skills": [
+      { "name": "ESP32-S3", "icon": "fas fa-microchip" },
+      { "name": "C / C++", "image": "cplusplus.svg" },
+      { "name": "Firmware", "icon": "fas fa-memory" },
+      { "name": "Sensor Integration", "icon": "fas fa-satellite-dish" },
+      { "name": "IoT Communication", "icon": "fas fa-wifi" },
+      { "name": "PCB Design", "icon": "fas fa-digital-tachograph" }
+    ]
+  },
+  {
+    "category": "Engineering & Intelligent Control",
+    "skills": [
+      { "name": "Control Systems", "icon": "fas fa-sliders-h" },
+      { "name": "LQR Design", "icon": "fas fa-wave-square" },
+      { "name": "Multi-objective Optimization", "icon": "fas fa-balance-scale" },
+      { "name": "Signal Processing", "icon": "fas fa-signal" },
+      { "name": "MATLAB", "icon": "fas fa-square-root-alt", "publish": false },
+      { "name": "Simulink", "icon": "fas fa-shapes", "publish": false },
+      { "name": "Sensor Fusion", "icon": "fas fa-layer-group", "publish": false },
+      { "name": "SUMO", "icon": "fas fa-traffic-light", "publish": false }
+    ]
+  },
+  {
+    "category": "Software Development",
+    "skills": [
+      { "name": "React", "image": "react.svg" },
+      { "name": "TypeScript", "image": "typescript.svg" },
+      { "name": "JavaScript", "image": "javascript.svg" },
+      { "name": "HTML5", "image": "html5.svg" },
+      { "name": "CSS3", "image": "css3.svg" },
+      { "name": "Backend APIs", "icon": "fas fa-server" },
+      { "name": "Real-time Data", "icon": "fas fa-bolt" },
+      { "name": "Cloud Integration", "icon": "fas fa-cloud" },
+      { "name": "Git / GitHub", "image": "git.svg" }
+    ]
+  },
+  {
+    "category": "Research & Product Development",
+    "skills": [
+      { "name": "Experimental Design", "icon": "fas fa-flask" },
+      { "name": "Dataset Auditing", "icon": "fas fa-database" },
+      { "name": "Benchmarking", "icon": "fas fa-tachometer-alt" },
+      { "name": "Reproducibility", "icon": "fas fa-sync-alt" },
+      { "name": "Prototyping", "icon": "fas fa-tools" },
+      { "name": "Technical Writing", "icon": "fas fa-file-alt" }
+    ]
+  }
+]
